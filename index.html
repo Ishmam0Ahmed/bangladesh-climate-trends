@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bangladesh is heating up: 65 years of weather-station data, by Ishmam Ahmed</title>
+  <meta name="description" content="An analysis of monthly records from 32 Bangladesh Meteorological Department stations, 1948-2013: how fast temperatures are rising, which months warm most, and what the monsoon is doing. Made by Ishmam Ahmed.">
+  <meta name="author" content="Ishmam Ahmed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0' width='8' height='32' fill='%232166ac'/%3E%3Crect x='8' width='8' height='32' fill='%23d1e5f0'/%3E%3Crect x='16' width='8' height='32' fill='%23f4a582'/%3E%3Crect x='24' width='8' height='32' fill='%23b2182b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Bangladesh climate, 1948–2013</span>
+    <nav>
+      <span>Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></span>
+      <a href="https://github.com/Ishmam0Ahmed/bangladesh-climate-trends">Source code</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <div class="stripes" id="stripes" role="img" aria-label="One stripe per year from 1948 to 2013, coloured by how hot that year's monthly highs were compared with 1971–2000. The stripes turn from blue to red."></div>
+    <div class="hero-text">
+      <h1 id="title">Bangladesh's hottest days got about 1.2&nbsp;°C hotter in half a century.</h1>
+      <p>Each stripe is one year at 32 Bangladesh Meteorological Department stations, coloured by how far that year's monthly highs sat above or below the 1971–2000 average. <span class="stripe-readout" id="stripe-readout">Hover a stripe for its year.</span></p>
+    </div>
+  </section>
+
+  <main>
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What 20,496 station-months show</h2>
+      <ol class="finding-list" id="findings"></ol>
+    </section>
+
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="map-text">
+        <h2 id="map-title">Almost every station is warming</h2>
+        <p>Each dot is a station with at least 45 years of records between 1961 and 2013, coloured by its trend per decade (Theil–Sen slope). A dark ring marks a trend that passes a Mann–Kendall test at the 5% level. Select a station to see its own record.</p>
+        <div class="segmented" role="group" aria-label="Variable" id="map-vars">
+          <button type="button" data-var="max_temp" aria-pressed="true">Monthly highs</button>
+          <button type="button" data-var="min_temp" aria-pressed="false">Monthly lows</button>
+          <button type="button" data-var="rain" aria-pressed="false">Yearly rainfall</button>
+        </div>
+        <p class="map-summary" id="map-summary"></p>
+        <div class="legend-bar" id="legend"></div>
+      </div>
+      <svg id="map" class="map" viewBox="0 0 400 480" role="img" aria-label="Map of Bangladesh with station trends"></svg>
+    </section>
+
+    <section class="explorer" aria-labelledby="station-title">
+      <div class="explorer-head">
+        <h2 id="station-title">One station's record</h2>
+        <label>Station <select id="station-select"></select></label>
+      </div>
+      <p class="explorer-note" id="station-note">Loading the raw station data…</p>
+      <svg id="station-chart" class="chart" viewBox="0 0 760 300" role="img" aria-label="Yearly values for the selected station with its trend line"></svg>
+    </section>
+
+    <section aria-labelledby="season-title">
+      <h2 id="season-title">The warming lands in the wet season</h2>
+      <p class="lede">Warming per decade for each calendar month, nationally, with 95% confidence intervals. Monthly highs climb fastest from May to October; winter months have barely moved.</p>
+      <div class="key"><span><i class="sw hi"></i>Monthly highs</span><span><i class="sw lo"></i>Monthly lows</span></div>
+      <svg id="season-chart" class="chart" viewBox="0 0 760 280" role="img" aria-label="Warming per decade by calendar month"></svg>
+    </section>
+
+    <section aria-labelledby="rain-title">
+      <h2 id="rain-title">The monsoon: no clear change in how much falls</h2>
+      <p class="lede" id="rain-lede"></p>
+      <div class="table-wrap">
+        <table class="decades">
+          <thead><tr><th>Decade</th><th>Monsoon rain (Jun–Sep)</th><th>Monsoon share of the year</th><th>Months reaching 40&nbsp;°C</th><th>Winter months dipping under 10&nbsp;°C</th></tr></thead>
+          <tbody id="decade-rows"></tbody>
+        </table>
+      </div>
+      <p class="fine">Averages across stations. The 2010s cover only 2010–2013.</p>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How this was done, and what to keep in mind</h2>
+      <div class="cols">
+        <div>
+          <h3>Data</h3>
+          <p>Monthly records from 33 BMD stations, 1948–2013, as published with Gauhar et al. (2021). One station with only five years was dropped. The source README lists rainfall in centimetres, but the values only make sense as millimetres (July averages about 518&nbsp;mm), so they are treated as millimetres.</p>
+        </div>
+        <div>
+          <h3>Cleaning</h3>
+          <p id="quality-text"></p>
+        </div>
+        <div>
+          <h3>Models</h3>
+          <p>The national rate comes from a regression of every monthly reading on year, with a separate baseline for each station and calendar month and standard errors clustered by year. Station trends use Theil–Sen slopes and Mann–Kendall tests, which a single unusual year can't drive.</p>
+        </div>
+        <div>
+          <h3>Limits</h3>
+          <p>"Highs" and "lows" are each month's most extreme readings, not daily averages. The records stop in 2013, and changes around stations (such as cities growing) aren't separated from regional warming. These are measured trends, not projections.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Data: Bangladesh Meteorological Department station records via <a href="https://github.com/n-gauhar/Flood-prediction">Gauhar et al. (2021)</a>. Analysis in Python (pandas, statsmodels, pymannkendall). Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>, East West University.</p>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="site/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+data/clean.csv
+__pycache__/
+.pytest_cache/
+results/

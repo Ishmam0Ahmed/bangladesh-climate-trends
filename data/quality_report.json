@@ -1,0 +1,38 @@
+{
+  "rows_in": 20544,
+  "stations_in": 33,
+  "duplicates_removed": 0,
+  "filled_values": {
+    "Max_Temp": {
+      "count": 165,
+      "pct": 0.8
+    },
+    "Min_Temp": {
+      "count": 164,
+      "pct": 0.8
+    },
+    "Rainfall": {
+      "count": 145,
+      "pct": 0.71
+    },
+    "Relative_Humidity": {
+      "count": 256,
+      "pct": 1.25
+    }
+  },
+  "out_of_range": {
+    "Max_Temp": 0,
+    "Min_Temp": 0,
+    "Rainfall": 0,
+    "Relative_Humidity": 0
+  },
+  "stations_dropped_short_record": [
+    "Chittagong (City-Ambagan)"
+  ],
+  "rows_out": 20496,
+  "stations_out": 32,
+  "years": [
+    1948,
+    2013
+  ]
+}
